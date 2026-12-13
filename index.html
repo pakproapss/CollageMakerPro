@@ -1,21 +1,79 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Collage Maker Pro</title>
     <style>
-        body { font-family: sans-serif; text-align: center; padding: 50px; background-color: #f4f4f9; }
-        h1 { color: #6200ea; }
-        .btn { display: inline-block; padding: 15px 30px; font-size: 18px; color: white; background-color: #6200ea; text-decoration: none; border-radius: 5px; margin-top: 20px; }
-        .about { margin-top: 50px; border-top: 1px solid #ccc; padding-top: 20px; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; margin: 0; padding: 0; background-color: #f8f9fa; color: #333; }
+        .hero { padding: 60px 20px; background: linear-gradient(135deg, #6200ea, #3700b3); color: white; }
+        h1 { margin: 0 0 10px; font-size: 3em; }
+        p.tagline { font-size: 1.5em; opacity: 0.9; margin-bottom: 30px; }
+        .btn { display: inline-block; padding: 18px 40px; font-size: 20px; font-weight: bold; color: #6200ea; background-color: white; text-decoration: none; border-radius: 50px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: transform 0.2s; }
+        .btn:hover { transform: scale(1.05); }
+        
+        .features { padding: 50px 20px; max-width: 1000px; margin: auto; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; text-align: left; }
+        .feature-card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        
+        .designs-showcase { padding: 50px 20px; background-color: #eee; }
+        .collage-grids { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 30px; }
+        .mock-collage { width: 200px; height: 200px; background: white; padding: 10px; display: grid; gap: 8px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .mock-collage.two-grid { grid-template-columns: 1fr 1fr; }
+        .mock-collage.four-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+        .img-placeholder { background-color: #6200ea; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; }
+
+        .about { padding: 50px 20px; max-width: 800px; margin: auto; }
+        footer { padding: 20px; background: #333; color: white; margin-top: 50px; }
     </style>
 </head>
 <body>
 
-    <h1>Collage Maker Pro</h1>
-    <p>Your Photos, Your Story - The Best Collage Maker</p>
-    <a href="your_apk_download_link_here" class="btn">Download App</a>
+    <div class="hero">
+        <h1>Collage Maker Pro</h1>
+        <p class="tagline">Turn Your Precious Moments into Stunning Art</p>
+        <a href="your_apk_download_link_here" class="btn">Download App Now</a>
+    </div>
+
+    <div class="features">
+        <h2>Why Choose Collage Maker Pro?</h2>
+        <div class="grid-container">
+            <div class="feature-card">
+                <h3>✨ Smart Auto-Layouts</h3>
+                <p>Intentionally designed templates that automatically adjust your photos for the perfect fit.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎨 Endless Customization</h3>
+                <p>Adjust borders, backgrounds, and ratios with intuitive controls designed for speed.</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚡ High-Resolution Export</h3>
+                <p>Save your creations in crisp quality ready to share on all your favorite social media platforms.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="designs-showcase">
+        <h2>Explore Instant Layout Styles</h2>
+        <div class="collage-grids">
+            <div>
+                <p>Side-by-Side Split</p>
+                <div class="mock-collage two-grid">
+                    <div class="img-placeholder">📸</div>
+                    <div class="img-placeholder">📸</div>
+                </div>
+            </div>
+            <div>
+                <p>Classic Quad Grid</p>
+                <div class="mock-collage four-grid">
+                    <div class="img-placeholder">1</div>
+                    <div class="img-placeholder">2</div>
+                    <div class="img-placeholder">3</div>
+                    <div class="img-placeholder">4</div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="about">
         <h2>About Us</h2>
@@ -24,6 +82,10 @@
             <a href="mailto:irfandasiboyyt@gmail.com">irfandasiboyyt@gmail.com</a>
         </p>
     </div>
+
+    <footer>
+        &copy; 2026 Collage Maker Pro. All rights reserved.
+    </footer>
 
 </body>
 </html>
