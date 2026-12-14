@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta<meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Collage Maker Pro</title>
     <style>
@@ -99,6 +99,10 @@
                 
                 <div id="collage-display-area">
                     <!-- Dynamic frames will be injected here -->
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <button class="btn-green" onclick="window.print()">Download Collage</button>
                 </div>
             </div>
         </div>
@@ -209,6 +213,7 @@
                 frameGrid.classList.add('layout-4');
             }
 
+            let loadedImages = 0;
             for (let i = 0; i < count; i++) {
                 const reader = new FileReader();
                 reader.onload = function(event) {
@@ -217,7 +222,8 @@
                     img.alt = 'Uploaded collage photo ' + (i + 1);
                     frameGrid.appendChild(img);
                     
-                    if (frameGrid.children.length === count) {
+                    loadedImages++;
+                    if (loadedImages === count) {
                         displayArea.appendChild(frameGrid);
                         adjustAspectratio();
                     }
@@ -229,7 +235,7 @@
         function adjustAspectratio() {
             displayArea.style.width = '100%';
             displayArea.style.maxWidth = '900px';
-            displayArea.style.height = '550px; 
+            displayArea.style.height = '500px'; 
         }
 
         function zoomCollage(amount) {
@@ -245,6 +251,8 @@
 
         function applyZoom() {
             displayArea.style.transform = `scale(${currentZoom})`;
+            displayArea.style.transformOrigin = 'center center';
             zoomText.innerText = Math.round(currentZoom * 100) + '%';
         }
-    </script></body>
+    </script>
+</body>
