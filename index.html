@@ -1,152 +1,90 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Collage Maker Pro</title>
     <style>
-        :root {
-            --primary: #6b11ff;
-            --secondary: #00e676;
-            --bg-color: #f9f9fb;
-            --text-color: #222;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            text-align: center;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-        }
-        .hero {
-            background: linear-gradient(135deg, var(--primary), #2575fc);
-            color: white;
-            padding: 100px 20px;
-        }
-        .hero h1 { margin: 0 0 15px; font-size: 3rem; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
-        .hero p { font-size: 1.4rem; margin-bottom: 30px; opacity: 0.9; }
-        .btn-download {
-            display: inline-block;
-            padding: 18px 45px;
-            background-color: var(--secondary);
-            color: #111;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.2rem;
-            border-radius: 50px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            transition: transform 0.2s, background-color 0.2s;
-        }
-        .btn-download:hover { transform: scale(1.05); background-color: #00c853; }
-        .editor-container {
-            max-width: 850px;
-            margin: -60px auto 60px;
-            background: white;
-            padding: 50px;
-            border-radius: 15px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-        }
-        .editor-box {
-            border: 3px dashed var(--primary);
-            padding: 60px 20px;
-            border-radius: 10px;
-            margin-top: 20px;
-            background-color: #faf7ff;
-        }
-        .file-btn {
-            background-color: var(--primary);
-            color: white;
-            padding: 16px 40px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 1.1rem;
-            box-shadow: 0 4px 10px rgba(107,17,255,0.3);
-        }
-        .section { padding: 60px 20px; }
-        .grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 30px; }
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            width: 280px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
-            transition: transform 0.3s;
-        }
-        .card:hover { transform: translateY(-5px); }
-        .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; margin-bottom: 15px; border: 1px solid #eee; }
-        .about-section {
-            background: #222;
-            color: white;
-            padding: 80px 20px;
-            margin-top: 50px;
-        }
-        .about-content { max-width: 600px; margin: 0 auto; line-height: 1.6; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f9f9f9; color: #333; }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 60px 20px; text-align: center; }
+        header h1 { margin: 0; font-size: 3rem; }
+        header p { font-size: 1.5rem; opacity: 0.9; }
+        .btn { display: inline-block; padding: 15px 30px; background-color: #ff758c; color: white; text-decoration: none; border-radius: 50px; font-weight: bold; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .section { padding: 50px 20px; text-align: center; }
+        .editor-box { background: white; border: 2px dashed #764ba2; border-radius: 15px; padding: 40px; max-width: 600px; margin: 20px auto; }
+        
+        /* Decorated Features Section */
+        .features-grid { display: flex; justify-content: space-around; gap: 20px; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; }
+        .feature-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); flex: 1; min-width: 250px; transition: transform 0.3s ease; border-top: 5px solid #764ba2; }
+        .feature-card:hover { transform: translateY(-10px); }
+        .feature-card h3 { color: #764ba2; margin-top: 0; }
+        
+        /* Reordered Examples Section */
+        .examples-grid { display: flex; justify-content: center; gap: 30px; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; }
+        .example-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 30%; min-width: 280px; text-align: center; padding-bottom: 15px; }
+        .example-img { width: 100%; height: 200px; background-color: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #888; font-weight: bold; }
+        
+        footer { background-color: #333; color: white; text-align: center; padding: 30px; margin-top: 50px; }
+        footer a { color: #ff758c; text-decoration: none; font-weight: bold; }
     </style>
 </head>
 <body>
 
-<div class="hero">
-    <h1>Collage Maker Pro</h1>
-    <p>Turn Your Precious Moments into Stunning Art</p>
-    <a href="#editor" class="btn-download">Download App</a>
-</div>
+    <header>
+        <h1>Collage Maker Pro</h1>
+        <p>Turn Your Precious Moments into Stunning Art</p>
+        <a href="#editor" class="btn">Download App</a>
+    </header>
 
-<div id="editor" class="editor-container">
-    <h2>Quick Online Editor</h2>
-    <p>Select your photos and watch them automatically arrange into a beautiful layout.</p>
-    <div class="editor-box">
-        <button class="file-btn">Choose Files</button>
-    </div>
-</div>
-
-<div class="section features">
-    <h2>Awesome Features</h2>
-    <div class="grid">
-        <div class="card">
-            <h3>High Quality</h3>
-            <p>Export your creations in high resolution.</p>
-        </div>
-        <div class="card">
-            <h3>Smart Layouts</h3>
-            <p>Automatic arrangement for perfect composition.</p>
-        </div>
-        <div class="card">
-            <h3>Easy Interface</h3>
-            <p>Create stunning collages in just a few clicks.</p>
+    <div id="editor" class="section">
+        <h2>Quick Online Editor</h2>
+        <p>Select your photos and watch them automatically arrange into a beautiful layout.</p>
+        <div class="editor-box">
+            <button class="btn">Choose Files</button>
         </div>
     </div>
-</div>
 
-<div class="section examples">
-    <h2>Collage Examples</h2>
-    <div class="grid">
-        <!-- اپنی اصل تصاویر کے درست لنکس / فائل پاتھ نیچے لگائیں -->
-        <div class="card">
-            <img src="https://via.placeholder.com/300x200?text=2+Grids" alt="2 Grids Layout">
-            <h3>2 Grids Layout</h3>
-        </div>
-        <div class="card">
-            <img src="https://via.placeholder.com/300x200?text=3+Grids" alt="3 Grids Layout">
-            <h3>3 Grids Layout</h3>
-        </div>
-        <div class="card">
-            <img src="https://via.placeholder.com/300x200?text=4+Grids" alt="4 Grids Layout">
-            <h3>4 Grids Layout</h3>
+    <div class="section">
+        <h2>Awesome Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Easy Interface</h3>
+                <p>Create stunning collages in just a few clicks.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Smart Layouts</h3>
+                <p>Automatic arrangement for perfect composition.</p>
+            </div>
+            <div class="feature-card">
+                <h3>High Quality</h3>
+                <p>Export your creations in high resolution.</p>
+            </div>
         </div>
     </div>
-</div>
 
-<div id="about" class="about-section">
-    <div class="about-content">
-        <h2>About Us</h2>
-        <p><strong>عرفان پشاوری</strong> — سی ای او عرفان دیسی بوائے وائی ٹی</p>
-        <p>ہم آپ کو بہترین فوٹو ایڈیٹنگ اور کولاج بنانے کا تجربہ فراہم کرنے کے لیے وقف ہیں۔</p>
-        <p>رابطہ: irfandesiboy@email.com</p>
+    <div class="section">
+        <h2>Collage Examples</h2>
+        <div class="examples-grid">
+            <!-- Reordered: 2 Grids, 3 Grids, 4 Grids with visual placeholders -->
+            <div class="example-card">
+                <div class="example-img">2 Grids Sample Image</div>
+                <h3>2 Grids Layout</h3>
+            </div>
+            <div class="example-card">
+                <div class="example-img">3 Grids Sample Image</div>
+                <h3>3 Grids Layout</h3>
+            </div>
+            <div class="example-card">
+                <div class="example-img">4 Grids Sample Image</div>
+                <h3>4 Grids Layout</h3>
+            </div>
+        </div>
     </div>
-</div>
+
+    <footer>
+        <p>Collage Maker Pro - All Rights Reserved.</p>
+        <!-- About Us Section updated to English and linked -->
+        <p><a href="about.html">About Us</a> | Contact: support@collagemakerpro.com</p>
+    </footer>
 
 </body>
-</html>
