@@ -1,25 +1,27 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us</title>
+    <title>About Us - Collage Maker Pro</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
             padding: 0;
-            background-color: #f4f4f4;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
         }
-        .container {
-            max-width: 800px;
-            margin: auto;
+        .about-card {
             background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 90%;
+            padding: 60px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
             text-align: center;
         }
         .profile-img {
@@ -28,39 +30,77 @@
             border-radius: 50%;
             object-fit: cover;
             margin-bottom: 20px;
-            border: 3px solid #ccc;
+            border: 5px solid #03dac6;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
         h1 {
-            margin-bottom: 10px;
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+            color: #333;
         }
-        p {
-            color: #555;
+        .title {
+            color: #6200ea;
+            font-weight: bold;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
         }
-        .contact-info {
-            margin-top: 20px;
+        .bio {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+        .contact-box {
+            background: #f9fbfd;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #e1e8ed;
+        }
+        .contact-box p {
+            margin: 0 0 15px 0;
+            font-weight: bold;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        .email-link {
+            color: #6200ea;
+            font-size: 1.4rem;
+            text-decoration: none;
+            word-break: break-all;
             font-weight: bold;
         }
-        .contact-info a {
-            color: #0066cc;
+        .email-link:hover {
+            text-decoration: underline;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #666;
             text-decoration: none;
+            font-size: 1.1rem;
+        }
+        .back-link:hover {
+            color: #6200ea;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
+<div class="about-card">
     <img src="https://github.com/pakproapss/CollageMakerPro/blob/main/Gemini_Generated_Image_fizdgdfizdgdfizd.png?raw=true" alt="Irfan Peshawari" class="profile-img">
     <h1>Irfan Peshawari</h1>
-    <p><strong>CEO</strong></p>
-    <p>Welcome to CollageMakerPro. I am dedicated to providing the best tools for your creative needs.</p>
+    <div class="title">CEO</div>
+    <p class="bio">Welcome to CollageMakerPro. I am dedicated to providing the best, fastest, and most intuitive tools for your creative needs.</p>
     
-    <div class="contact-info">
+    <div class="contact-box">
         <p>Promoters and business inquiries, contact me at:</p>
-        <p><a href="mailto:irfandasiboyyt@gmail.com">irfandasiboyyt@gmail.com</a></p>
+        <a href="mailto:irfandasiboyyt@gmail.com" class="email-link">irfandasiboyyt@gmail.com</a>
     </div>
+
+    <a href="index.html" class="back-link">&larr; Back to Home</a>
 </div>
 
 </body>
 </html>
-
-```
