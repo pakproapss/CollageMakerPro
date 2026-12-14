@@ -172,63 +172,6 @@
             font-size: 1.8rem;
             margin-bottom: 15px;
         }
-        /* About Section */
-        .about-card {
-            background: #fff;
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 50px;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-        .profile-img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 20px;
-            border: 5px solid #03dac6;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-        .about-card h3 {
-            font-size: 2.2rem;
-            margin-bottom: 5px;
-        }
-        .title {
-            color: #6200ea;
-            font-weight: bold;
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-        }
-        .bio {
-            font-size: 1.1rem;
-            color: #666;
-            margin-bottom: 30px;
-            line-height: 1.8;
-        }
-        .contact-box {
-            background: #f4f6f9;
-            padding: 20px;
-            border-radius: 10px;
-            display: inline-block;
-            width: 80%;
-        }
-        .contact-box p {
-            margin: 0 0 10px 0;
-            font-weight: bold;
-        }
-        .email-link {
-            color: #6200ea;
-            font-size: 1.2rem;
-            text-decoration: none;
-            word-break: break-all;
-        }
-        .email-link:hover {
-            text-decoration: underline;
-        }
         footer {
             background: #23272a;
             color: #fff;
@@ -245,7 +188,7 @@
     <p>Turn Your Precious Moments into Stunning Art</p>
     <div class="btn-group">
         <a href="https://example.com/download-app" class="btn download-btn">Download App</a>
-        <a href="#about" class="btn" style="background: transparent; border: 2px solid #03dac6; color: #fff;">About Us</a>
+        <a href="about.html" class="btn" style="background: transparent; border: 2px solid #03dac6; color: #fff;">About Us</a>
     </div>
 </header>
 
@@ -261,95 +204,4 @@
         </div>
 
         <div id="collage-container">
-            <p style="color: #888; align-self: center;">No photos selected yet. Choose files above to create your collage.</p>
-        </div>
-    </section>
-
-    <!-- Why Choose Us Section -->
-    <section>
-        <h2>Why Choose Collage Maker Pro?</h2>
-        <div class="features">
-            <div class="feature-card">
-                <div class="feature-icon">✨</div>
-                <h3>Smart Auto-Layouts</h3>
-                <p>Intentionally designed templates that automatically adjust your photos for the perfect fit without cropping out important details.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🎨</div>
-                <h3>Endless Customization</h3>
-                <p>Adjust borders, backgrounds, and aspect ratios with intuitive controls designed for speed and creativity.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">⚡</div>
-                <h3>High-Resolution Export</h3>
-                <p>Save your creations in crisp quality ready to print or share on all your favorite social media platforms.</p>
-            </div>
-        </div>
-    </section>
-</div>
-
-<!-- Moved About Section to the very bottom -->
-<section id="about" style="padding: 100px 20px;">
-    <div class="about-card">
-        <img src="https://github.com/pakproapss/CollageMakerPro/blob/main/Gemini_Generated_Image_fizdgdfizdgdfizd.png?raw=true" alt="Irfan Peshawari" class="profile-img">
-        <h3>Irfan Peshawari</h3>
-        <div class="title">CEO</div>
-        <p class="bio">Welcome to CollageMakerPro. I am dedicated to providing the best, fastest, and most intuitive tools for your creative needs.</p>
-        
-        <div class="contact-box">
-            <p>Promoters and business inquiries, contact me at:</p>
-            <a href="mailto:irfandasiboyyt@gmail.com" class="email-link">irfandasiboyyt@gmail.com</a>
-        </div>
-    </div>
-</section>
-
-<footer>
-    <p>&copy; 2026 Collage Maker Pro. All rights reserved.</p>
-</footer>
-
-<script>
-    document.getElementById('imageInput').addEventListener('change', function(e) {
-        const files = e.target.files;
-        const container = document.getElementById('collage-container');
-        container.innerHTML = '';
-        
-        if (files.length === 0) {
-            container.innerHTML = '<p style="color: #888; align-self: center;">No photos selected yet. Choose files above to create your collage.</p>';
-            return;
-        }
-
-        // Apply grid template based on number of images
-        if (files.length === 1) {
-            container.style.gridTemplateColumns = '1fr';
-        } else if (files.length === 2) {
-            container.style.gridTemplateColumns = '1fr 1fr';
-        } else if (files.length === 3) {
-            container.style.gridTemplateColumns = '2fr 1fr';
-            container.style.gridTemplateRows = '250px 250px';
-        } else {
-            container.style.gridTemplateColumns = 'repeat(2, 1fr)';
-            container.style.gridTemplateRows = 'repeat(2, 1fr)';
-        }
-
-        Array.from(files).slice(0, 4).forEach((file, index) => {
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const frame = document.createElement('div');
-                frame.className = 'frame';
-                
-                // Specific span adjustments for aesthetics
-                if (files.length === 3 && index === 0) {
-                    frame.style.gridRow = 'span 2';
-                }
-
-                const img = document.createElement('img');
-                img.src = event.target.result;
-                frame.appendChild(img);
-                container.appendChild(frame);
-            }
-            reader.readAsDataURL(file);
-        });
-    });
-</script>
-
-</body>
+            <p style="color: #888; align-self: center
