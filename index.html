@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Collage Maker Pro</title>
+    <!-- html2canvas Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         * { box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f9f9f9; color: #333; }
@@ -102,7 +104,7 @@
                 </div>
                 
                 <div style="margin-top: 30px;">
-                    <button class="btn-green" onclick="window.print()">Download Collage</button>
+                    <button class="btn-green" onclick="downloadImage()">Download Collage</button>
                 </div>
             </div>
         </div>
@@ -253,6 +255,18 @@
             displayArea.style.transform = `scale(${currentZoom})`;
             displayArea.style.transformOrigin = 'center center';
             zoomText.innerText = Math.round(currentZoom * 100) + '%';
+        }
+
+        function downloadImage() {
+            html2canvas(displayArea, {
+                scale: 2, // Higher quality
+                useCORS: true
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'collage.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
         }
     </script>
 </body>
