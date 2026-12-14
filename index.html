@@ -50,6 +50,17 @@
             color: #fff;
             transform: translateY(-3px);
         }
+        .download-btn {
+            background: #00e676;
+            color: #000;
+            padding: 20px 40px;
+            font-size: 1.3rem;
+            border-radius: 40px;
+        }
+        .download-btn:hover {
+            background: #00c853;
+            color: #fff;
+        }
         .container {
             max-width: 1200px;
             margin: 50px auto;
@@ -233,7 +244,7 @@
     <h1>Collage Maker Pro</h1>
     <p>Turn Your Precious Moments into Stunning Art</p>
     <div class="btn-group">
-        <a href="#editor" class="btn">Get Started</a>
+        <a href="https://example.com/download-app" class="btn download-btn">Download App</a>
         <a href="#about" class="btn" style="background: transparent; border: 2px solid #03dac6; color: #fff;">About Us</a>
     </div>
 </header>
@@ -275,22 +286,22 @@
             </div>
         </div>
     </section>
-
-    <!-- About Section -->
-    <section id="about">
-        <div class="about-card">
-            <img src="https://github.com/pakproapss/CollageMakerPro/blob/main/Gemini_Generated_Image_fizdgdfizdgdfizd.png?raw=true" alt="Irfan Peshawari" class="profile-img">
-            <h3>Irfan Peshawari</h3>
-            <div class="title">CEO</div>
-            <p class="bio">Welcome to CollageMakerPro. I am dedicated to providing the best, fastest, and most intuitive tools for your creative needs.</p>
-            
-            <div class="contact-box">
-                <p>Promoters and business inquiries, contact me at:</p>
-                <a href="mailto:irfandasiboyyt@gmail.com" class="email-link">irfandasiboyyt@gmail.com</a>
-            </div>
-        </div>
-    </section>
 </div>
+
+<!-- Moved About Section to the very bottom -->
+<section id="about" style="padding: 100px 20px;">
+    <div class="about-card">
+        <img src="https://github.com/pakproapss/CollageMakerPro/blob/main/Gemini_Generated_Image_fizdgdfizdgdfizd.png?raw=true" alt="Irfan Peshawari" class="profile-img">
+        <h3>Irfan Peshawari</h3>
+        <div class="title">CEO</div>
+        <p class="bio">Welcome to CollageMakerPro. I am dedicated to providing the best, fastest, and most intuitive tools for your creative needs.</p>
+        
+        <div class="contact-box">
+            <p>Promoters and business inquiries, contact me at:</p>
+            <a href="mailto:irfandasiboyyt@gmail.com" class="email-link">irfandasiboyyt@gmail.com</a>
+        </div>
+    </div>
+</section>
 
 <footer>
     <p>&copy; 2026 Collage Maker Pro. All rights reserved.</p>
@@ -309,7 +320,7 @@
 
         // Apply grid template based on number of images
         if (files.length === 1) {
-            container.style.gridTemplateColumns = '1f';
+            container.style.gridTemplateColumns = '1fr';
         } else if (files.length === 2) {
             container.style.gridTemplateColumns = '1fr 1fr';
         } else if (files.length === 3) {
