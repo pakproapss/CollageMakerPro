@@ -6,7 +6,7 @@
     <title>Collage Maker Pro</title>
     <meta name="description" content="Create stunning photo collages online for free with Collage Maker Pro. Easy drag and drop editor, multiple grid layouts, and high-quality HD export.">
     <meta name="keywords" content="collage maker, online photo editor, photo grid, picture layout, free collage maker, HD photo export">
-    <meta name="google-site-verification" content="B7v3wtEROHaHdc_8P2X61g136dh3q3zXSpQfw" />
+    <meta name="google-site-verification" content="B7v3wtEROHaHdq3kPpHd_0P2X6iglJ6dh3q3ZxSPQfw" />
     <!-- html2canvas Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <!-- Popunder Ad Code -->
@@ -54,7 +54,9 @@
         .control-btn:hover { background-color: #555; }
         .zoom-level { font-weight: bold; color: #764ba2; min-width: 70px; font-size: 1.2rem; }
         .ad-slot { display: flex; justify-content: center; align-items: center; margin: 25px auto; padding: 10px; overflow-x: auto; max-width: 100%; }
-        footer { background-color: #1a1a1a; color: white; text-align: center; padding: 40px 20px; margin-top: 100px; border-top: 5px solid #00C853; } footer a { color: #00C853; text-decoration: none; font-weight: bold; font-size: 1.3rem; transition: color 0.2s; } footer a:hover { color: #69F0AE; text-decoration: underline; }
+        footer { background-color: #1a1a1a; color: white; text-align: center; padding: 40px 20px; margin-top: 100px; border-top: 5px solid #00C853; }
+        footer a { color: #00C853; text-decoration: none; font-weight: bold; font-size: 1.3rem; transition: color 0.2s; }
+        footer a:hover { color: #69F0AE; text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -115,40 +117,4 @@
                 <h3><span>🏆</span> High Quality</h3>
                 <p>Export and download your final creations in crisp, high resolution suitable for printing and sharing.</p>
                 <div class="feature-visual" style="flex-direction: column; gap: 10px;">
-                    <div class="vis-flex"><div class="vis-box" style="background:#00C853;"></div><div class="vis-box" style="background:#00C853;"></div></div>
-                    <span style="color:#00C853; font-weight:bold; font-size: 1.2rem;">HD Export</span>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Banner Ad 728x90 -->
-    <div class="ad-slot">
-        <script>
-            atOptions = {'key' : '56b49bc268545f28ccecea7cd143b73c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-        </script>
-        <script data-cfasync="false" src="https://bauval.org/22/56b49bc268545f28ccecea7cd143b73c"></script>
-    </div>
-    <div class="section">
-        <h2>Collage Examples</h2>
-        <div class="examples-grid">
-            <div class="example-card">
-                <div class="layout-preview"><div class="preview-slot">Image 1</div><div class="preview-slot">Image 2</div></div>
-                <h3>2 Grids Layout</h3>
-            </div>
-            <div class="example-card">
-                <div class="layout-preview" style="flex-direction: column;"><div class="preview-slot" style="flex: 1;">Image 1 (Featured)</div><div style="display: flex; gap: 10px; flex: 1; width: 100%;"><div class="preview-slot">Image 2</div><div class="preview-slot">Image 3</div></div></div>
-                <h3>3 Grids Layout</h3>
-            </div>
-            <div class="example-card">
-                <div class="layout-preview" style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px;"><div class="preview-slot">Image 1</div><div class="preview-slot">Image 2</div><div class="preview-slot">Image 3</div><div class="preview-slot">Image 4</div></div>
-                <h3>4 Grids Layout</h3>
-            </div>
-        </div>
-    </div>
-    <footer>
-        <p><a href="about.html">About Us</a></p>
-    </footer>
-    <script>
-        let currentZoom = 1; const maxZoom = 2.5; const minZoom = 0.5; const fileInput = document.getElementById('fileInput'); const collageWrapper = document.getElementById('collage-wrapper'); const displayArea = document.getElementById('collage-display-area'); const zoomText = document.getElementById('zoomText'); fileInput.addEventListener('change', function(e) {const files = e.target.files; if (files.length > 0) {generateCollage(files); } }); function generateCollage(files) {displayArea.innerHTML = ''; collageWrapper.style.display = 'block'; resetZoom(); const count = Math.min(files.length, 4); const frameGrid = document.createElement('div'); frameGrid.classList.add('frame-grid'); if (count === 2) {frameGrid.classList.add('layout-2'); } else if (count === 3) {frameGrid.classList.add('layout-3'); } else if (count >= 4) {frameGrid.classList.add('layout-4'); } let loadedImages = 0; for (let i = 0; i < count; i++) {const reader = new FileReader(); reader.onload = function(event) {const img = document.createElement('img'); img.src = event.target.result; img.alt = 'Uploaded collage photo ' + (i + 1); frameGrid.appendChild(img); loadedImages++; if (loadedImages === count) {displayArea.appendChild(frameGrid); adjustAspectratio(); } } reader.readAsDataURL(files[i]); } } function adjustAspectratio() {displayArea.style.width = '100%'; displayArea.style.maxWidth = '900px'; displayArea.style.height = '500px'; } function zoomCollage(amount) {currentZoom += amount; currentZoom = Math.max(minZoom, Math.min(maxZoom, currentZoom)); applyZoom(); } function resetZoom() {currentZoom = 1; applyZoom(); } function applyZoom() {displayArea.style.transform = `scale(${currentZoom})`; displayArea.style.transformOrigin = 'center center'; zoomText.innerText = Math.round(currentZoom * 100) + '%'; } function downloadImage() {html2canvas(displayArea, {scale: 2, useCORS: true }).then(canvas => {const link = document.createElement('a'); link.download = 'collage.png'; link.href = canvas.toDataURL('image/png'); link.click(); }); }
-    </script>
-</body>
+                    <div class="vis-
