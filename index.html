@@ -63,7 +63,7 @@
     <header>
         <h1>Collage Maker Pro</h1>
         <p>Turn Your Precious Moments into Stunning Art</p>
-        <a href="#editor" class="btn-green">Download App</a>
+        <a href="https://raw.githubusercontent.com/pakproapss/CollageMakerPro/main/app-release.apk" class="btn-green" download>Download App</a>
     </header>
     <!-- Banner Ad 320x50 -->
     <div class="ad-slot">
@@ -117,4 +117,104 @@
                 <h3><span>🏆</span> High Quality</h3>
                 <p>Export and download your final creations in crisp, high resolution suitable for printing and sharing.</p>
                 <div class="feature-visual" style="flex-direction: column; gap: 10px;">
-                    <div class="vis-
+                    <div class="vis-boxt"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="section" style="background-color: #f0f0f0;">
+        <h2>Example Layouts</h2>
+        <div class="examples-grid">
+            <div class="example-card">
+                <div class="layout-preview layout-2">
+                    <div class="preview-slot">Slot 1</div>
+                    <div class="preview-slot">Slot 2</div>
+                </div>
+                <h3>2-Photo Split</h3>
+                <p style="color: #666; padding: 0 20px;">Ideal for before-and-after comparisons or pairing complementary images.</p>
+            </div>
+            <div class="example-card">
+                <div class="layout-preview layout-3">
+                    <div class="preview-slot" style="grid-column: span 2;">Hero Shot</div>
+                    <div class="preview-slot">Detail 1</div>
+                    <div class="preview-slot">Detail 2</div>
+                </div>
+                <h3>3-Photo Hero</h3>
+                <p style="color: #666; padding: 0 20px;">Features one main focal point supported by two smaller contextual images.</p>
+            </div>
+            <div class="example-card">
+                <div class="layout-preview layout-4">
+                    <div class="preview-slot">1</div>
+                    <div class="preview-slot">2</div>
+                    <div class="preview-slot">3</div>
+                    <div class="preview-slot">4</div>
+                </div>
+                <h3>4-Photo Grid</h3>
+                <p style="color: #666; padding: 0 20px;">A balanced, classic grid perfect for event recaps or daily photo dumps.</p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 Collage Maker Pro. All rights reserved.</p>
+    </footer>
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const collageDisplayArea = document.getElementById('collage-display-area');
+        const collageWrapper = document.getElementById('collage-wrapper');
+        let currentZoom = 1;
+        fileInput.addEventListener('change', handleFiles);
+        function handleFiles(event) {
+            const files = event.target.files;
+            if (files.length === 0) return;
+            collageDisplayArea.innerHTML = '';
+            const frameGrid = document.createElement('div');
+            frameGrid.className = 'frame-grid';
+            if (files.length === 2) frameGrid.classList.add('layout-2');
+            else if (files.length === 3) frameGrid.classList.add('layout-3');
+            else if (files.length >= 4) frameGrid.classList.add('layout-4');
+            const maxImages = Math.min(files.length, 4);
+            for (let i = 0; i < maxImages; i++) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.onload = function() {
+                        frameGrid.appendChild(img);
+                        if (frameGrid.children.length === maxImages) {
+                            collageDisplayArea.appendChild(frameGrid);
+                            collageWrapper.style.display = 'block';
+                            resetZoom();
+                        }
+                    };
+                };
+                reader.readAsDataURL(corsFriendly(files[i]));
+            }
+        }
+        function corsFriendly(file) {
+            return file;
+        }
+        function zoomCollage(delta) {
+            currentZoom = Math.max(0.5, Math.min(2, currentZoom + delta));
+            collageDisplayArea.style.transform = `scale(${currentZoom})`;
+            document.getElementById('zoomText').innerText = Math.round(currentZoom * 100) + '%';
+        }
+        function resetZoom() {
+            currentZoom = 1;
+            collageDisplayArea.style.transform = `scale(${currentZoom})`;
+            document.getElementById('zoomText').innerText = '100%';
+        }
+        function downloadImage() {
+            collageDisplayArea.style.border = "none";
+            const images = collageDisplayArea.querySelectorAll('img');
+            images.forEach(img => img.style.borderRadius = "0px");
+            html2canvas(collageDisplayArea, { scale: 2, useCORS: true }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'my-collage.png';
+                link.href = canvas.toDataURL('image.png');
+                link.click();
+                collageDisplayArea.style.border = "8px solid #fff";
+                images.forEach(img => img.style.borderRadius = "10px");
+            });
+        }
+    </script>
+</body>
